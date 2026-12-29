@@ -1,0 +1,23 @@
+name: office-line-fix
+on:
+  push:
+    branches: [office-address-19023]
+    paths: ['.github/workflows/office-line-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: office-address-19023
+      - name: edit line 2383 only
+        run: |
+          sed -i '2383s/Office 190, /Office 19023, /' nuevoascend-site/programmes.html
+          git diff --stat
+          git config user.name 'NuevoAscend'
+          git config user.email 'contact@nuevoascend.com'
+          git add nuevoascend-site/programmes.html
+          git commit -m 'Programmes page: footer office line Office 190 to Office 19023 (single-line edit)'
+          git push
